@@ -1,26 +1,313 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Elevation Surfaces */
+  --bg-canvas: #0b0e12;
+  --bg-surface: #12161c;
+  --bg-elevated: #191f28;
+  --bg-overlay: #222a36;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* Text Hierarchy (WCAG AA-friendly on dark surfaces) */
+  --text-primary: #f3f5f7;
+  --text-secondary: #b3bcc9;
+  --text-muted: #8b95a5;
+
+  /* Brand Accent (Champagne Brass) */
+  --accent-brass: #caa55e;
+  --accent-brass-hover: #dbb974;
+  --accent-brass-soft: rgba(202, 165, 94, 0.14);
+  --accent-brass-border: rgba(202, 165, 94, 0.38);
+
+  /* Semantic States */
+  --status-success: #27a073;
+  --status-success-text: #6ee3b5;
+  --status-success-soft: rgba(39, 160, 115, 0.14);
+  --status-success-border: rgba(39, 160, 115, 0.38);
+
+  --status-warning: #d69e40;
+  --status-warning-text: #f0c97d;
+  --status-warning-soft: rgba(214, 158, 64, 0.14);
+  --status-warning-border: rgba(214, 158, 64, 0.38);
+
+  --status-danger: #c43e4c;
+  --status-danger-text: #f29aa3;
+  --status-danger-soft: rgba(196, 62, 76, 0.15);
+  --status-danger-border: rgba(196, 62, 76, 0.4);
+
+  /* Poker Felt & Rail */
+  --felt-light: #1b654a;
+  --felt-base: #114634;
+  --felt-edge: #08241b;
+
+  /* Playing Cardstock & Suits */
+  --card-ivory: #f7f4ec;
+  --card-ivory-shade: #ebe5d8;
+  --suit-ink: #161a20;
+  --suit-red: #b91f35;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-overlay: var(--bg-overlay);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-brass: var(--accent-brass);
+  --color-brass-hover: var(--accent-brass-hover);
+  --color-success: var(--status-success);
+  --color-warning: var(--status-warning);
+  --color-danger: var(--status-danger);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  color-scheme: dark;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+/* Poker Table Arena Backdrop (only used behind the table) */
+.table-arena-bg {
+  background:
+    radial-gradient(ellipse 68% 62% at 50% 48%, rgba(27, 101, 74, 0.14), transparent 68%),
+    var(--bg-canvas);
+}
+
+/* Woven emerald baize felt surface */
+.poker-felt {
+  background: radial-gradient(
+    ellipse 74% 68% at 50% 46%,
+    var(--felt-light) 0%,
+    var(--felt-base) 56%,
+    var(--felt-edge) 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+.poker-felt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.11;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.25) 0.5px, transparent 0.5px),
+    radial-gradient(rgba(0, 0, 0, 0.45) 0.5px, transparent 0.5px);
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+}
+
+.poker-felt::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: inherit;
+  border: 1px solid rgba(202, 165, 94, 0.26);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+}
+
+/* Compact emerald felt banner without the large-table inner betting ring */
+.room-card-felt {
+  background: radial-gradient(
+    ellipse 90% 140% at 25% 50%,
+    var(--felt-light) 0%,
+    var(--felt-base) 58%,
+    var(--felt-edge) 100%
+  );
+  position: relative;
+}
+
+/* Dark brushed walnut & stitched leather rail */
+.poker-rail {
+  background: linear-gradient(168deg, #2d2722 0%, #191613 48%, #110f0d 100%);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.62),
+    0 8px 20px rgba(0, 0, 0, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.72);
+}
+
+.poker-rail-inner {
+  box-shadow:
+    inset 0 6px 22px rgba(0, 0, 0, 0.68),
+    inset 0 0 0 2px rgba(202, 165, 94, 0.2),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Ivory playing card face */
+.playing-card-face {
+  background: linear-gradient(160deg, var(--card-ivory) 0%, var(--card-ivory-shade) 100%);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.42),
+    0 1px 2px rgba(0, 0, 0, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+/* Classic deep forest card back */
+.playing-card-back {
+  background-color: #152b23;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(202, 165, 94, 0.16) 0px,
+      rgba(202, 165, 94, 0.16) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(202, 165, 94, 0.16) 0px,
+      rgba(202, 165, 94, 0.16) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 2px #f2ede2,
+    inset 0 0 0 3px rgba(202, 165, 94, 0.58);
+}
+
+/* Range slider */
+input[type="range"].poker-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].poker-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+input[type="range"].poker-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  width: 18px;
+  margin-top: -6px;
+  border-radius: 999px;
+  background: var(--accent-brass);
+  border: 2px solid var(--bg-canvas);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].poker-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  background: var(--accent-brass-hover);
+}
+
+input[type="range"].poker-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+input[type="range"].poker-slider::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 999px;
+  background: var(--accent-brass);
+  border: 2px solid var(--bg-canvas);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+/* Subtle purposeful animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes cardDeal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes turnPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(202, 165, 94, 0.85),
+      0 0 0 4px rgba(202, 165, 94, 0.16);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1.5px rgba(219, 185, 116, 1),
+      0 0 0 6px rgba(202, 165, 94, 0.28);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-card-deal {
+  animation: cardDeal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.active-turn-ring {
+  animation: turnPulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-card-deal,
+  .active-turn-ring {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
